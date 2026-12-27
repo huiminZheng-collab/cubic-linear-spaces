@@ -1,0 +1,12 @@
+r 4 p 2 edge tangent 0 vertex Hilbert [1, 6, 1, 0] local length 8 total 50
+r 4 p 3 edge tangent 0 vertex Hilbert [1, 6, 1, 0] local length 8 total 50
+r 4 p 5 edge tangent 0 vertex Hilbert [1, 6, 1, 0] local length 8 total 50
+r 5 p 2 edge tangent 0 vertex Hilbert [1, 10, 5, 0] local length 16 total 111
+r 5 p 3 edge tangent 0 vertex Hilbert [1, 10, 5, 0] local length 16 total 111
+r 5 p 5 edge tangent 0 vertex Hilbert [1, 10, 5, 0] local length 16 total 111
+r 6 p 2 edge tangent 0 vertex Hilbert [1, 15, 15, 1, 0] local length 32 total 245
+r 6 p 3 edge tangent 0 vertex Hilbert [1, 15, 15, 1, 0] local length 32 total 245
+r 6 p 5 edge tangent 0 vertex Hilbert [1, 15, 15, 1, 0] local length 32 total 245
+r 7 p 2 edge tangent 0 vertex Hilbert [1, 21, 35, 7, 0] local length 64 total 540
+r 7 p 3 edge tangent 0 vertex Hilbert [1, 21, 35, 7, 0] local length 64 total 540
+r 7 p 5 edge tangent 0 vertex Hilbert [1, 21, 35, 7, 0] local length 64 total 540
