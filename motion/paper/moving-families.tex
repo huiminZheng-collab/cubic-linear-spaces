@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,headheight=17pt,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,xcolor,fancyhdr,enumitem,microtype,needspace,titlesec,booktabs,longtable,array}
+\definecolor{navy}{HTML}{162F46}
+\definecolor{teal}{HTML}{00655F}
+\definecolor{muted}{HTML}{445B70}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Moving families of maximal linear spaces on cubic hypersurfaces},pdfauthor={Anonymous}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Tensor geometry}
+\fancyhead[R]{\small\color{teal}Motion at the penultimate span}
+\fancyfoot[L]{\small\color{muted}Preprint v1 \enspace / \enspace 28 December 2026}
+\fancyfoot[R]{\color{teal}\thepage}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.7em}{}
+\setlist{nosep,leftmargin=2em,itemsep=4pt}
+\providecommand{\tightlist}{}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.05}\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+{\sffamily\bfseries\color{teal} PREPRINT / VERSION 1 \hfill 28 DECEMBER 2026}\par
+\vspace{9pt}
+{\fontsize{23}{27}\selectfont\color{navy}\bfseries Moving families of maximal linear\\ spaces on cubic hypersurfaces\par}
+{\color{teal}\rule{\linewidth}{1.25pt}}\par
+\smallskip{\sffamily\large\color{navy}Anonymous\par}\medskip
+\textbf{Abstract.} Over any field let \(r\ge4\) be the least codimension of a linear space on which a cubic vanishes identically. Suppose the intersection of all such largest spaces has codimension \(\binom{r+2}{2}-1\). We prove that the minimum and the intersection commute with every field extension. A positive-dimensional geometric family occurs exactly for the full quadratic evaluation form in independent variables over the original field. The reduced parameter scheme in this case is a point and a projective space. The main new estimate uses the common exterior coordinates of two actual generators. It closes the last two cases of a diameter bound, using the earlier results specified in the text.
+\begingroup\small\setcounter{tocdepth}{1}\tableofcontents\endgroup
+\clearpage
+\section{The result}\label{the-result}
+
+Let \(k\) be a field, \(E\) a finite-dimensional space of linear forms, and \(0\ne f\in S^3E\). Define \[
+ \begin{gathered}
+ r=\min\{\dim P:P\le E,\ f\in(P)\},\quad
+ \mathcal A=\{P\le E:\dim P=r,\ f\in(P)\},\\
+ L_k(f)=\sum_{P\in\mathcal A}P,\qquad
+ n=\dim L_k(f),\qquad
+ F_j=\binom j2,\quad N_j=\binom{j+1}2,\quad C_r=N_{r+1}.
+ \end{gathered}
+\] All these spaces are over the original field. We call the members of \(\mathcal A\) optima. Their annihilators are the largest vector spaces on which the restriction of \(f\) is the zero polynomial. In particular, the vanishing condition is formal over a finite field.
+
+Let \(\mathcal F_r(f)\) denote the closed subscheme of \(\operatorname{Gr}(r,E)\) defined by the image of \(f\) in the symmetric cube of the universal quotient. We say there is \emph{motion} if the reduced support after extension to an algebraic closure has positive dimension. We do not impose a rational point condition on a moving component.
+
+\textbf{Theorem A.} Suppose \(r\ge4\) and \(n=C_r-1=r+N_r\). For every field extension \(K/k\) the minimum generator dimension remains \(r\), and \[
+                       L_K(f_K)=K\otimes_k L_k(f).
+\] There is motion if and only if, in independent linear forms over \(k\), up to unused variables, \[
+                        f=\sum_{1\le i\le j\le r}x_ix_jy_{ij}.       \tag{Q}
+\] In this case the reduced generator scheme is the disjoint union of a rational point and a projective \((r-1)\)-space over \(k\).
+
+The distance of two optima is \(r-\dim(P\cap P')\). The diameter of a family is the maximum of these distances. Our main estimate concerns arbitrary subfamilies and does not assume motion.
+
+\textbf{Theorem B.} If a family of optima has diameter \(p\ge5\), then \[
+                         \dim\sum P\le r+N_r-1.
+\] In particular, at the span of Theorem A every pair has distance at most four.
+
+\subsection{Context and dependence on earlier work}\label{context-and-dependence-on-earlier-work}
+
+Kazhdan and Polishchuk {[}KP, Conjecture B and Theorem C{]} asked for bounds on the intersection of largest linear spaces and established a bound for cubics. Polishchuk and Wang {[}PW, Theorem A and Proposition 3.3{]} obtained a quadratic upper bound and computed the span of the squarefree complete-graph construction. Kadri {[}K, Theorem 1{]} proved the correct order in general degree. The form (Q) is the degree-three evaluation construction. Bai {[}B{]} treats critical three-uniform hypergraphs. A family of linear spaces in the present problem need not admit a common coordinate basis.
+
+The earlier manuscript {[}R{]} proves \(n\le C_r\) and classifies equality in rank at least four by the squarefree form on \(r+1\) vertices. Here the span is one less. We classify the case of motion and do not classify every finite configuration. A nonzero tangent vector at an isolated geometric point does not meet our hypothesis.
+
+The proof incorporates earlier project results. Sections 2--7 give the proof for the two outstanding ranges of Theorem B and reconstruct the common selection argument. Section 8 gives the precise reduction to the preceding diameter and support estimates. Section 9 proves Theorem A using the earlier recognition results and derives invariance of the full span. The proof supplement reproduces the earlier arguments, with the rigidity preprint [R] supplied separately. No rank-by-rank numerical search is used in the new argument.
+
+\section{Original spaces and a two-space inequality}\label{original-spaces-and-a-two-space-inequality}
+
+Write \(n_{\mathcal P}\) for the span dimension of the family in Theorem B. Fix a finite list \(P_i\) preserving the sum, intersection and a farthest pair \(A,B\). A common line can be removed. By lifting, the minimum in the quotient is \(r-1\), the diameter is unchanged and the span drops by one. The upper bound {[}R{]} gives \(n_{\mathcal P}\le1+C_{r-1}\le r+N_r-1\). Hence assume zero common intersection.
+
+Set \(S=A\cap B,\ W=A+B,\ s=r-p\), and split \(E=W\oplus Z\). Thus \(\dim W=r+p\). In \(W^*\) put \(H=S^\perp=U\oplus V\), where \(U=B^\perp,\ V=A^\perp\) have dimension \(p\). Since \(f\in(A)\cap(B)\), the terms of degrees one and two in \(Z\) are given by \[
+          \Phi:W^*\longrightarrow Z\quad\text{quadratic},\qquad
+          g:S^*\longrightarrow S^2 Z\quad\text{linear}.
+\] There is no term of degree three in \(Z\), and \(F=\Phi|_H\) is bilinear in the two sides. These assertions follow in coordinates adapted to \(S,A,B\). Write \([Q(T)]\) for the span of the coefficients of a vector-valued quadratic on \(T\), equivalently the image of \(\Gamma^2 T=(S^2T^*)^*\). This keeps all square terms in characteristic two.
+
+Let \(Y\) be the smallest subspace supporting \(g(S^*)\), so \(g(S^*)\subset S^2Y\). It exists by the symmetric-square intersection identity in adapted bases. Define \[
+ \begin{gathered}
+ T_i=\pi_Z P_i,\quad b_i=\dim T_i,\quad G_i=Y\cap T_i,\quad d_i=\dim G_i,\\
+ L_i^0=(P_i\cap W)^\perp,\quad E_i^0=L_i^0|_S,\quad
+ e_i^0=\dim E_i^0,\quad K_i^0=L_i^0\cap H .
+ \end{gathered}
+\] The spaces \(E_i^0\) span \(S^*\). Moreover \[
+ \begin{gathered}
+ \dim L_i^0=p+b_i,\quad b_i+e_i^0\le p,\quad
+ \dim(K_i^0\cap U),\ \dim(K_i^0\cap V)\ge b_i,\\
+ g(E_i^0)\subset G_iY,\qquad
+ [(\Phi\bmod Y)(L_i^0)]=(T_i+Y)/Y,\\
+ [F(K_i^0)]\subset T_i,\qquad \dim[F(K_i^0)]\ge b_i-e_i^0.           \tag{1}
+ \end{gathered}
+\] Indeed \(P_i\) meets \(A,B\) in dimensions at least \(s\), with common part of dimension \(s-e_i^0\). Taking annihilators gives the stated dimensions. Eliminate the lifts of \(T_i\) and compare terms of degree two in the remaining exterior coordinates. This gives the first inclusion for \(g\). Next treat \(W+Y\) as internal. The first \(b_i-d_i\) remaining exterior variables can be taken to be the projections of the generators. After killing the internal generators, substitution expresses the cubic as the sum of those lifted variables times their quadratic coefficients. Any dependence of these coefficients would lower the number of generators over \(k\). Their test is \(L_i^0\), since the surviving \(Y\) coordinates do not enter those coefficients. Finally kill \(S+(P_i\cap W)\), of dimension \(r-b_i+e_i^0\). The same elimination, now with exterior space \(Z\), proves the last line of (1).
+
+\subsection{A bound before taking any target quotient}\label{a-bound-before-taking-any-target-quotient}
+
+For two indices \(i,t\) write \[
+ h=\dim(T_i\cap T_t),\quad \delta=\dim(E_i^0\cap E_t^0),\quad
+ K=K_i^0\cap K_t^0,\quad c=\dim[F(K)].
+\] Then \[
+ \boxed{\quad b_i+b_t\le p+\delta+h+c\le p+\delta+2h.\quad}           \tag{2}
+\]
+
+To prove this, the distance bound gives \(\dim((P_i\cap W)\cap(P_t\cap W))\ge s-h\). Thus \(\dim(L_i^0+L_t^0)\le2p+h\). Its projection to \(S^*\) has dimension \(e_i^0+e_t^0-\delta\). The kernel of that projection contains \(K_i^0+K_t^0\). Subtracting the projection dimension and using this inclusion gives \[
+                          \dim K\ge b_i+b_t-\delta-h .
+\] In the other direction quotient the forms by \(K^\perp=S+(P_i\cap W)+(P_t\cap W)\) inside \(W\). The residual cubic has exterior degree at most one, with coefficient span \([F(K)]\subset T_i\cap T_t\). It is generated by at most \(c\) more forms. Indeed start a basis of \(T_i\) with a basis of this coefficient span, and use the corresponding lifts from \(P_i\). Substitution forces the internal cubic to be exactly the internal part of the sum of the first \(c\) lifts times their coefficients. The other lifts have zero coefficient. Hence \(r\le r+p-\dim K+c\). This proves (2) over the original field.
+
+The second inequality in (2) may be used when the actual image on \(K\) is unknown. In particular two large projections cannot be disjoint merely because their separate dimension bounds allow it.
+
+\section{The fixed list and its two stages of selection}\label{the-fixed-list-and-its-two-stages-of-selection}
+
+For now let \(p\ge7\). Retract the target of \(Q=\Phi\bmod Y\) onto the sum of the readings on \(L_i^0\), fixing that sum. Initially its dimension plus \(\dim Y\) is at least \(n_{\mathcal P}-(r+p)\). The identity \[
+                r+N_r-1-(r+p)=ps+N_s+F_p-1
+\] specifies the allowance. All generic choices from here on are made on the fixed data by adjoining independent indeterminates. This preserves dimensions of fixed linear spaces. It preserves the minimum support dimension of a fixed family of quadrics as well. For one indeterminate choose a support basis minor of least valuation at zero among the maximal minors and normalize it to the identity. The entries are integral at zero. Specializing this chart still supports the original quadrics. Iterate for finitely many indeterminates. No minimum-rank assertion over the enlarged field is used.
+
+\subsection{Preprocessing}\label{preprocessing}
+
+Write \(B_Q(z,w)=Q(z+w)-Q(z)-Q(w)\). To pay for an output subspace means to quotient by it and count its dimension. When a source has positive reading and parameter image \(0\ne E_i\subseteq\ker g\), take a general point of that source with nonzero parameter and nonzero square value. Quotient the input by the point's line and pay its square and all its polarizations. At current parameter dimension \(a\), with current source dimension \(p+q_i\), this costs at most \[
+                     (q_i-d_i)+(p+a-q_i)\le p+a .
+\] Indeed the first summand bounds the reading of the source. Initially this is (1), and any input losing a dimension also loses the nonzero square. Thus the bound persists. The two sides in \(H\) stay embedded. The pencil \(g\) factors through every such quotient.
+
+At termination write \(t,d\) for the remaining parameter and output dimensions. The cost so far is at most \(p(s-t)+N_s-N_t\). Let \(L_i,E_i,K_i\) denote the current input, parameter image and internal part. All original pure directions persist and \(K_i^0\subset K_i\). In particular \[
+ q_i\le b_i,\quad q_i+e_i\le p,\quad e_i=\dim E_i,\quad
+               \dim[Q(L_i)]\le q_i-d_i .
+\] Write \(M=Q|_H\). A positive internal test is legal if its reading has dimension at most its dimension minus \(p\).
+
+\textbf{Choose the active list now.} Keep the positive internal tests. Whenever an external reading is already supplied by its legal core, substitute the core. From the remaining external readings choose an inclusion-minimal list completing the span. Only this last list is active. It has \[
+     g(E_i)\ne0,\quad 1\le d_i\le p-2,\quad q_i\ge d_i+1,\quad
+     e_i\ge1,\qquad
+     \dim[M(K_i)]\le q_i-d_i-1\quad\text{if }e_i\le d_i .       \tag{3}
+\] For the last assertion, the whole core reading would be legal by \(e_i\le d_i\), so equality with the full reading would have removed the external input. A line reading in this list is independent of the sum of the other selected readings. We keep all original sources available for the complementary parameters, including those that have lost their entire output.
+
+An active input with \(q_i=p-1\) or \(p-2\) has \(b_i=q_i\). Indeed an original \(b_i=p-1\) allows only one parameter, whose loss would make the input internal. If in addition \(q_i=d_i+1\), the line \(T_i/G_i\) survives injectively into the active target. Thus, whenever (3) kills the core, \[
+                             [F(K_i^0)]\subset G_i .               \tag{4}
+\] For such a line input and any other active \(t'\), if \(G_i\cap G_{t'}=0\) then \(T_i\cap T_{t'}=0\). Any element of the latter intersection outside \(Y\) would give a surviving nonzero line value also supplied by the other input. This is where the minimality of the chosen list matters.
+
+\subsection{Active sum and complementary directions}\label{active-sum-and-complementary-directions}
+
+Only after selection set \[
+ J=\sum_{\rm active} E_i,\quad u=\dim J,\quad v=t-u,\quad
+                 D=\max_{\rm active} d_i ,
+\] taking the empty maximum to be zero. Restrict the input to \(H\oplus J\), using a splitting. Choose the \(v\) completing directions from the full list of parameter images. Let \(d_*\) be the greatest of their original labels and \(D_1=(2d_*-p)_+\), both zero for \(v=0\). Each complementary direction needs at most \(2d_*\le p+D_1\) linear factors.
+
+If \(m\) is the support dimension on \(J\) and \(\mathcal E=(D_1-u)v-N_v\), it suffices to prove the joint estimate \[
+                 d+\dim Y\le pt+N_t+F_p-1 .                       \tag{5}
+\] The separate inequality \(d+m+\mathcal E\le pu+N_u+F_p-1\) is sufficient since \(\dim Y\le m+(p+D_1)v\). Where the proof uses an overlap with the complementary factors, it bounds the joint support \(\dim Y\) directly by counting those factors with the very same chosen space of active variables. It then proves (5) without requiring the separate inequality.
+
+Let \(\tau\) be the least number of products of two linear forms representing a quadric. Take the flag \[
+ B_a=\langle x\in J:\tau(g(x))\le a\rangle,\qquad 0\le a\le D ,
+\] in an infinite rational function field of the current data. Choose each new axis from the defining set, and assign its first level as its weight. The maximum weight is denoted by \(b\), with \(b=0\) in the empty case. The weight \(w(i)\) of an active input is the largest weight touched by its parameter image. It satisfies \(w(i)\le d_i\) by (1). In the case \(b=D>0\), choose the top axes from the actual active spaces \(E_i\), possible since they span \(J\). A top axis has a \(D\)-product presentation using the actual \(G_i\). Freeze the flag and the coordinate system in all later operations.
+
+For Sections 4--7 assume \[
+                   b=D,\quad D_1\le D,\quad p-D\in\{2,3\}.        \tag{6}
+\] Section 8 specifies the earlier inputs covering its complement.
+
+\section{One ordering for support and contractions}\label{one-ordering-for-support-and-contractions}
+
+We give the details of the relevant part of {[}Levels{]} to isolate the estimates valid at the two small gaps. The external inputs for contraction and the sums of parameter evaluations refer to the active list just fixed, including members that later read zero. Keep all the internal tests. Use the full original list for (2) and for completing the parameters.
+
+\subsection{Grouping the axes}\label{grouping-the-axes}
+
+For each active \(E_i\) choose a finite list of points of full coordinate support in \(E_i\) spanning both \(E_i\) and its space of divided-square evaluations. Here full support means every coordinate occurring anywhere in \(E_i\) is nonzero at the point. This is possible by open density. In counting support, ignore weight-zero axes.
+
+Process weights from \(D\) down to one. At weight \(k\) repeatedly use a chosen point meeting a previously included weight-\(k\) axis to include all its new axes at once. Record each point that makes an addition. When this is no longer possible, take a remaining axis of weight \(k\) as a leader and continue until that weight is exhausted and every incident point is covered. This closure is also performed if the weight was already covered upon entry. For any two leaders the coordinate monomial joining them vanishes on every \(E_i\). Also, the coordinate of any later leader vanishes identically on every source touching an earlier leader.
+
+Put \[
+ \begin{gathered}
+ W_h=\operatorname{codim}_J B_{h-1},\qquad
+ R_h=\sum_{w(i)\ge h}E_i,\qquad
+ \lambda=N_u-\dim\sum_i\Gamma^2 E_i,\\
+ n_h=\#\{\text{records from inputs }i\text{ with } w(i)<h\le d_i\},
+ \qquad P=u+\sum_{h=2}^D(W_h+n_h).
+ \end{gathered}
+\] A record at weight \(k\) comes from a source of weight exactly \(k\). It introduces a coordinate absent from every earlier recorded input and every input of greater weight. In particular the records counted by \(n_h\) are successively independent modulo \(R_h\).
+
+If a quadric on a space of already included variables is written with \(l\) products, their factors introduce at most \(l-\tau(q)\) more dimensions. To see this, map the dual of the ambient space to the \(2l\) factor coordinates, with hyperbolic form \(\sum X_iY_i\). The image of the annihilator of the included variables is totally isotropic and orthogonal to the whole image. Its dimension \(a\) counts the new dimensions. The orthogonal quotient by this isotropic subspace is hyperbolic on \(l-a\) pairs. Indeed a nonzero isotropic vector can be put into the form \((e_1,y)\) with \(y_1=0\) by dual basis changes and a possible interchange. A shear by an alternating matrix with first column \(-y\) eliminates \(y\), after which one removes the first pair and iterates. Thus \(\tau(q)\le l-a\) in every characteristic.
+
+In a record, subtract the chosen decompositions of the new axes from the input presentation. The remaining quadric uses included variables and has product number at least the weight of the record, by the flag. The extra dimensions are at most the sum of the new weights plus \(d_i-w(i)\). For a leader of weight \(w\) start with an allowance of \(2w\), and count any dependence of the actual factors modulo those included earlier. The \(F_\ell\) pairs of \(\ell\) leaders give independent missing monomials among the \(\lambda\) missing dimensions. It follows that \[
+ m\le P+\lambda+\eta,\qquad
+ \eta=\sum_{\rm leaders} w-F_\ell-\text{identified savings}.       \tag{7}
+\] The savings here are those on the actual insertions and any additional distinct missing monomials specified below. We may retain extra factors in the included space throughout, provided they have been counted in the allowance.
+
+\subsection{A lower leader and its source}\label{a-lower-leader-and-its-source}
+
+Keep the factors of the first leader, of weight \(D\), including its chosen \(G_i\). For a later leader \(a\) of weight \(D-1\), take a full-support point of an actual source \(t'\) touching it. No weight-\(D\) coordinate occurs there, by closure. If a second positive coordinate \(c\) in this point is still unpaid, it is added as a nonleader during this scan. Its pair with the first leader is missing. These pairs are distinct as \(a\) varies and are distinct from the leader pairs. Each such pair saves one.
+
+Otherwise the point is \(\alpha a+y\), with \(\alpha\ne0\) and \(g(y)\) already supported on included variables. Including a presentation for \(g(\alpha a+y)\) supports \(g(a)\) as well. We may use this in place of the allowance \(2(D-1)\) when it improves the cost. This procedure leaves the records, the flag and the list of contractions unchanged. It does not assert that the axis \(a\) belongs to \(E_{t'}\).
+
+For a top leader in source \(i\) and any later leader whose coordinate occurs in the parameter image of a source \(t'\), neither parameter image contains the other. Each has a coordinate missing from the other by closure. The same noncontainments hold before preprocessing, since the current images are projections of the original ones.
+
+\subsection{Projecting the same inputs}\label{projecting-the-same-inputs}
+
+At level \(2\le h\le D\) register the indices with \(d_i\ge h,\ E_i\subset B_{h-1}\). Primes denote current images. Use those registered indices with \(\dim L_i'\ge p+h\). Partition them into a possibly empty block \(I_0\) and nonempty positive blocks. Define \[
+\begin{split}
+ r_h&=\min\left\{
+ \dim\frac{R_h'+\sum_{i\in I_0}E_i'}{R_h'}
+ +\sum_{\nu>0}\left(\dim\sum_{i\in I_\nu}L_i'-p-h+1\right)
+ \right\},\\
+ \rho_h&=\operatorname{codim}_{J'} B_{h-1}'+r_h .
+\end{split}
+\] Initially \(r_h\ge n_h\). The zero block counts the independent records modulo \(R_h\). In a positive block the first such record has dimension at least \(p+h+1\), and each subsequent one has a fresh coordinate. The codimension in \(\rho_h\) is taken for the whole flag term, without adding \(R_h'\).
+
+At current parameter dimension \(a\) the restricted divided-square space consists of \(\Gamma^2H\), all terms \(H\otimes J'\), and \(\sum_i\Gamma^2 E_i'\) in the parameter part. Keep this space even for inputs that have died. On quotienting the input by a point \(z\) with nonzero parameter, pay the image under \(Q\) of the kernel of this restricted projection. All readings then project exactly, including on \(H\). The restricted projection is onto the corresponding space after the step. Lift the parameter divided squares in their own source spaces, then lift the remaining mixed and internal terms using \(H\). If the parameter deficit drops by \(\Delta\lambda\), the kernel dimension is \(2p+a-\Delta\lambda\), by subtracting dimensions before and after. The cost will be at most \[
+                            p+a-\beta-\Delta\lambda .             \tag{8}
+\] Here \(\beta\) is the label credited to the step. For a live input of dimension \(p+q\) with label \(d_i\), choosing \(z\) in it gives (8) with \(\beta=d_i\). The restricted kernel includes the kernel on this input, of dimension \(p+q\) and reading at most \(q-d_i\).
+
+While any \(r_h>0\), take the highest such level \(h_0\). Choose an eligible registered input \(L\) whose image is not contained in \(R_{h_0}'\), as otherwise the zero block would suffice. If \(L\) has zero output and some live \(T\supset L\) satisfies \(B_Q(L,T)=0\), switch to this \(T\). Let \(A_0\) be the input used. Take \(z\) general in \(A_0\), with parameter \(x\notin R_{h_0}'\). Require a nonzero square value for a live choice. For a dead choice without switch, require nonzero polarization against every live input containing it. Avoid all non-forced incidences with sums of current inputs and with sums of parameter images enlarged by the relevant \(R_h'\). These are simultaneous open conditions on the one chosen input.
+
+Credit \(\beta=h_0\) for a dead choice and \(\beta=\max(h_0,d_{A_0})\) for a live one. A dead choice has kernel contribution at least \(p+h_0\) and zero reading. In a switch the subspace \(L+kz\) contributes at least \(p+h_0+1\) kernel dimensions with reading at most one, by the zero polarization. This and the live estimate are bounds on the same payment, so their minimum is valid. Every live input losing a dimension loses an output, from the square or from the required polarization. Its label therefore remains valid. Since \(x\notin R_{h_0}'\), the original weight of \(A_0\) is below \(h_0\), even after a switch.
+
+We check that \(\rho_h\) drops by at most one for \(h\le\beta\) and does not drop for \(h>\beta\). Pull a minimizing partition back from the quotient, restoring newly ineligible indices as individual positive blocks of zero cost downstairs. A positive block whose cost rises on pullback has old sum containing \(A_0\), by the avoided incidences. If block zero rises, its old parameter sum plus \(R_h'\) contains the parameter image of \(A_0\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(h\le\beta,\ x\in R_h'\), then the whole chosen parameter image lies there. Block zero does not rise. Every rising block with old sum \(L_*\) may be absorbed into block zero at extra cost at most \(\dim L_*-\dim A_0\), saving at least one since \(\dim A_0\ge p+h\). Only the codimension term need drop.
+\item
+  If \(h\le\beta,\ x\notin R_h'\), then \(x\in B_{h-1}'\) by the original weight, so the codimension stays fixed. Merge rising positive blocks. Each merger saves at least one from the common \(A_0\). If block zero also rises, absorb the merged block there, saving one more. The net rise on pullback is at most one.
+\item
+  Above \(\beta\) the partition cost was zero and stays zero, since eligibility cannot be gained and all eligible images were already in \(R_h'\). The parameter lies in \(B_{h-1}'\).
+\end{itemize}
+
+After all partition costs vanish, first contract live external inputs whose original parameter spaces lie in \(B_{D-1}\). Credit the original labels. The same level estimates hold, and a zero partition cost stays zero. These steps and all partition steps occur within \(B_{D-1}'\), so a parameter survives. All remaining live external inputs have label \(D\). Contract such inputs while there is more than one parameter and a live external input exists. The square value is nonzero at each ordinary choice.
+
+\subsection{Summing the charges}\label{summing-the-charges}
+
+Write \(j\ge1\) for the remaining parameter dimension and \(d_{\rm end}\) for the remaining output dimension. Every final \(\rho_h\le j\). Summing the drops and counting the \(u-j\) steps at level one gives \(\sum\beta+Dj\ge P\). As the projected parameter images still span, their final deficit is at most \(N_j-j\). Thus (8) gives \[
+          d-d_{\rm end}\le pu+N_u-\lambda-P-(p+1-D)j .
+\] With \(\mathcal C=\eta+\mathcal E\), the sufficient estimate for (5) is \[
+            d_{\rm end}\le F_p-1+(p+1-D)j-\mathcal C.            \tag{9}
+\] More precisely, if the chosen active factors span a space of dimension \(\widehat m\le P+\lambda+\eta\) and the same choices give \(\dim Y\le\widehat m+(p+D_1)v-\sigma\), one uses \(\mathcal C=\eta+\mathcal E-\sigma\). No lower bound on \(p-D\) was used in deriving (9).
+
+For later calculations put \(M_k(u)=\max_{0\le a\le u}(ka-F_a)=N_k-N_{(k-u)_+}\). Since \(\mathcal E\le F_{(D_1-u)_+}\), \[
+ \begin{split}
+ M_{D-1}(u)+\mathcal E&\le F_D,\\
+ M_{D-2}(u)+\mathcal E&\le F_{D-1}\qquad(D_1\le D-1).
+ \end{split}                                                     \tag{10}
+\]
+
+\section{The last parameter}\label{the-last-parameter}
+
+An internal target must be spanned by legal internal readings. For such targets let \(B(a)\) denote the upper bound at side length \(a\). We use {[}R, Section 2{]}, in particular \(B(1)=1,\ B(2)=2,\ B(4)=6\). A zero rectangle of widths \(a,b'\) in an array of side \(p\) gives \[
+          \dim\text{ target}\le m(2p-a-b')+B(p-m)
+                      \quad(1\le m\le\min(a,b')).                \tag{11}
+\] Enlarge the rectangle to one maximal under inclusion, and choose a generic row and column in its factors. Pay their two images and quotient the sides by these directions. Any test losing two inputs contains both maximal factors by genericity. Unless it already reads zero, maximality supplies a nonzero pairing of one of these factors with the opposite projection of that test. The choices can meet these conditions for the whole finite list. Hence a loss of two inputs entails a loss of at least one reading dimension, preserving legality with threshold \(p-1\). The cost per step cannot increase. This proves (11). A subspace of dimension \(a+b'\) reading zero supplies such a rectangle by its pure rows and projected columns, with widths summing to its dimension.
+
+Thus zero inputs of codimensions one, two, three and four in \(H\) give respectively the following bounds, using \(p-1,p-2,p-4,p-4\) steps: \[
+                          p,\quad 2p-2,\quad 3p-6,\quad 4p-10.    \tag{12}
+\] A reading of dimension \(c\) in place of zero can be paid first, adding \(c\).
+
+If a live external input remains at (9), then \(j=1\), and the restricted domain contains every quadratic coefficient. All such inputs now have label \(D\), current excess \(D+1\le q\le p-1\) and reading at most \(q-D\). Add their cores to the internal tests, since each core has excess \(q-1\). \textbf{Choose a new minimal list} of external inputs supplementing these current internal readings.
+
+If just one supplementary input is needed, pay its reading. Its core of dimension \(p+q-1\) becomes zero. If at least two are needed, take a generic point of one input, normalized to parameter one. Pay the input's full reading and the polarizations of the point against \(H\). The cost is at most \[
+                         (q-D)+2p-(p+q-1)=p+1-D .
+\] Choose the center with nonzero square value, avoiding all the other necessary inputs simultaneously. Subtract the point times the parameter from each retained supplementary external input. Modulo the payment the readings agree by the quadratic identity. A dimension loss removes the chosen nonzero square. Any second necessary input projects injectively, since the chosen input is not contained in it and the center can avoid it. Pay this second projected reading at cost at most \(q'-D\), leaving a zero input of dimension \(p+q'\). All remaining readings are legal and span in this same quotient.
+
+The following bounds result from (12). In the second row the two possibilities for the second excess are \(p-2,p-1\). \[
+\begin{array}{c|cc}
+ p-D & \text{one necessary input} & \text{at least two}\\ \hline
+ 2 & 1+(2p-2) & 3+1+p\\
+ 3 & \max\{1+(3p-6),\,2+(2p-2)\}
+   & 4+\max\{1+(2p-2),\,2+p\}
+\end{array}                                                      \tag{13}
+\] If no additional input is needed, the entire target is already spanned internally, even if a parameter or an external reading survives. The current array on \(H\) is always an output quotient of the array at activation.
+
+\section{Gap two}\label{gap-two}
+
+Assume \(D=p-2\ge5\). Every active input of label \(D\) has \(q_i=b_i=p-1,\ e_i=e_i^0=1\). Its original core is the direct sum of two hyperplanes. It reads zero in \(M\) by (3), and \([F(K_i^0)]=G_i\) by (1) and (4). These statements hold even if the current parameter and output of this input have vanished at the stop.
+
+Take the first leader from such an input \(i\). For any other active input \(t'\) with \(E_i\not\subset E_{t'}\), we have \[
+                            G_i\cap G_{t'}\ne0 .                   \tag{14}
+\] Otherwise \(T_i\cap T_{t'}=0\) by the line argument after (4), and \(\delta=0\) in (2) because the first original image is a line. This gives \(p-1+b_{t'}\le p\), whereas \(b_{t'}\ge d_{t'}+1\ge2\). In particular, every later top leader saves one dimension relative to \(2D\) upon including its actual factors. A lower leader already has weight at most \(D-1\). Therefore \[
+                       \mathcal C\le M_{D-1}(u)+1+\mathcal E
+                                     \le F_D+1 .                  \tag{15}
+\] The right side of (9) is at least \(2p-2\).
+
+If two label-\(D\) cores differ, their rectangles together occupy at least \(2(p-1)^2-(p-2)(p-1)=p(p-1)\) independent cells. The array on \(H\) has rank at most \(p\). With a live external input the first projection in Section 5 costs at most three and leaves only an internal target. Thus \(d_{\rm end}\le p+3\le2p-2\).
+
+Otherwise all label-\(D\) cores agree, with a common generator space \(G=[F(K_i^0)]\). We improve (15) by one. A second top leader saves \(D\) on its actual presentation. A leader of weight at most \(D-2\) also has one extra unit to spare. For a leader of weight \(D-1\), use the rule in Section 4.2. Either the extra missing monomial applies, or its actual point has label \(D-1\) or \(D\). In the first case (14) gives the saving on its generators. In the second, \(G\) is already included, so at most \(D\le2(D-1)-1\) new dimensions are needed. Thus \(\mathcal C\le F_D\) if there is a second leader.
+
+With one leader and \(u\ge2\), use \(D+F_{D-2}\le F_D\). For \(u=1\) the same bound applies unless \(v>0,\ D_1=D\). In this last case some actual complementary input has \(b_*=d_*=p-1,\ e_*^0=1\). Its parameter was not lost, since its direction is used in the complement. It has a split hyperplane core, zero for \(M\) by (1). If the core differs from the active one we have the preceding rank-\(p\) bound. If the cores agree, then \[
+                        G=[F(K_i^0)]\subset T_*=G_* .
+\] A presentation on the complementary direction using \(G_*\) needs at most \(2d_*-D\) additional dimensions, since the first leader has already included \(G\). This is a saving on the joint support, sufficient for \(\mathcal C\le F_D\).
+
+We now have an allowance of at least \(2p-1\) in (9). A target spanned internally costs at most \(2p-2\) by the common zero core. Otherwise (13) gives at most \(2p-1\). This proves (9) at gap two.
+
+\section{Gap three}\label{gap-three}
+
+Assume \(D=p-3\ge4\). Since \(D_1\) is either zero or has the parity of \(p\), we have \(D_1\le D-1\). We first show that two top leaders, from inputs \(i,t'\), must satisfy \[
+                            G_i\cap G_{t'}\ne0 .                    \tag{16}
+\] Both original exterior dimensions are \(p-2\) or \(p-1\). Suppose their generators are disjoint. Then the common exterior space projects injectively modulo \(Y\), so \(h\le\min(b_i-D,b_{t'}-D)\). If either original exterior dimension is \(p-1\), its original parameter space is a line, and noncontainment gives \(\delta=0\). For the two possible pairs, (2) would imply either \[
+                          2p-2\le p+4,\qquad\text{or}\qquad
+                          2p-3\le p+2 .
+\] Both fail. If both exterior dimensions are \(p-2\), the readings are surviving lines and \(h=0\) by the minimal active list. Now \(\delta\le2\) and (2) gives \(2p-4\le p+2\), again impossible for \(p\ge7\).
+
+Just as in (15), count at least one saved dimension at every top insertion after the first. Thus \[
+                         \mathcal C\le F_D+1 .
+\] Even at \(j=1\) the allowance in (9) is at least \(3p-4\). Equation (13) suffices in all cases needing an additional external reading, since \(2p+3\le3p-4\). This is the gain from comparing two original inputs before using their projected readings.
+
+\subsection{An internal target of large dimension}\label{an-internal-target-of-large-dimension}
+
+Suppose then that the target is spanned internally and \[
+                              d_{\rm end}>3p-4.                   \tag{17}
+\] Consider \textbf{every} input of label \(D\) at activation. If \(q_i=p-1\), its hyperplane core reads at most one by (3). Paying that line gives \(d_{\rm end}\le1+2p-2\). If \(q_i=p-2,\ e_i=1\), its zero core has dimension \(2p-3\), giving \(d_{\rm end}\le3p-6\). Thus \(q_i=b_i=p-2\) and \(e_i=e_i^0=2\). The two pure intersections of width at least \(p-2\) exhaust the original and current core. This fixed product was zero in \(M\) from activation onward.
+
+All these products agree. Sharing one factor and differing on the other gives a zero rectangle of side sum at least \(2p-3\). Differing in both factors leaves at most \[
+                 p^2-2(p-2)^2+(p-3)^2=2p+1
+\] output dimensions, again impossible. Write their common core as \(K\). All label-\(D\) generator spaces contain the same \[
+                         G_*=[F(K)],\qquad \dim G_*\ge p-4=D-1,     \tag{18}
+\] by (1) and (4). This conclusion uses the original unprojected array \(F\).
+
+Use the same ordering, the same input list and the same sequence of contractions. We only refine the bounds on support in (7). Each later top leader saves at least \(D-1\) by (18), so its extra cost beyond its weight is at most \(D-2\). For a leader of weight \(D-1\) apply Section 4.2. When a presentation is needed and its source has label \(D\), it adds at most \[
+                         2D-(D-1)=D+1\le2(D-1)-1
+\] dimensions, by (18).
+
+It remains to consider an actual source \(t'\) of label \(D-1\) whose parameter image has a nonzero component along the later coordinate, with \(i\) the source of the first leader. Its image lacks the first leader's coordinate. Consequently \(E_i^0\not\subset E_{t'}^0\), so \(\delta\le1\). If \(G_i\cap G_{t'}=0\), the surviving line of \(i\) forces \(h=0\). Since \(b_{t'}\ge D=p-3\), (2) yields \[
+                         2p-5\le p+1,
+\] which fails even at \(p=7\). Hence including the actual factors saves at least one. This argument requires no comparison between a current lift and an independently chosen lift in a different quotient.
+
+Every leader after the first now costs at most \(D-2\) beyond its weight, with the distinct additional missing monomials counted where needed. Thus \[
+                     \mathcal C\le M_{D-2}(u)+2+\mathcal E
+                                  \le F_{D-1}+2 .
+\] The allowance in (9) is at least \(F_p-1+4-F_{p-4}-2=4p-9\). The common zero core has codimension four. Applying (12) gives \(d_{\rm end}\le4p-10\). This finishes gap three. In particular neither the more precise two-band estimate for a large zero rectangle nor a classification of three simultaneous leading inputs is required for this last step.
+
+\section{Completing the diameter bound}\label{completing-the-diameter-bound}
+
+We specify how the preceding project inputs fit together. All references here are to the numbered sections in the companion papers, not to the arrangement of working drafts.
+
+\begin{itemize}
+\tightlist
+\item
+  At \(p=5\) and \(p=6\) use the theorems {[}AllFive{]} and {[}AllSix{]}, respectively. They apply to a subfamily with that exact diameter. Neither assumes a conclusion on geometric motion.
+\item
+  Suppose \(p\ge7\), using the reduced list of Section 3. The proposition of {[}Levels{]}, in particular Section 10, supplies (5) if \(D_1>D\) or \(b<D\). With \(D=0\) and \(D_1=0\), there are only internal readings and the bound follows from \(B(p)\le F_p-1\) in {[}R{]}. When \(p-D\ge4\), the theorem of {[}Wide{]} gives the required span bound, including \(p=7,\ D=3\).
+\item
+  In every other case \(b=D>0,\ D_1\le D\), and \(2\le p-D\le3\) by (3). Sections 4--7 prove (5) directly.
+\end{itemize}
+
+For precision about the selection in the second item, the support \(Y\) and the labels \(d_i=\dim(T_i\cap Y)\) always come from the original system. Removing unnecessary readings changes the active span \(J\). The parameter complement still uses the full original list. The earlier estimates on active inputs require spanning of the current output, the inequalities in (3), the two pure widths, and the specified presentations. These all hold for the selected system. The core substitutions have retained legal internal inputs. The complementary-source argument uses the original projections and their internal parts, which remain in the domain and keep their prescribed reading bounds whether or not their readings are required for spanning. Its use of \(D_1\) is on this recomputed complement. We do not keep a flag or an evaluation deficit from a larger active system.
+
+The proof of {[}Wide{]} uses the representation of mixed costs in {[}R, Section 7, (13){]}, the nonzero-kernel alternative in {[}R, Section 8, (14){]} and simultaneous projection in {[}R, Section 9, (15){]}. In particular the proof of (9) above is used in the small-gap cases without any appeal to the terminal inequalities proved under larger-gap assumptions in {[}Levels{]}. This completes Theorem B.
+
+\section{Motion, descent and the span after extension}\label{motion-descent-and-the-span-after-extension}
+
+\subsection{The route to a small double generator}\label{the-route-to-a-small-double-generator}
+
+We now use all the optima over \(k\). Assume \(r\ge4,\ n=r+N_r\). For \(r=4\) use {[}RankFour{]}, which gives stability of the minimum and the equivalence with (Q). For \(r=5\) the theorem {[}RankFive{]} produces a space \(H_0\) over the original field with \(\dim H_0\le7,\ f\in(H_0)^2\).
+
+For \(r\ge6\), Theorem B gives diameter at most four. At diameter exactly four the theorem {[}AllFour{]} produces \(H_0\) over \(k\) with \[
+                        \dim H_0\le r+2,\qquad f\in(H_0)^2.       \tag{19}
+\] At diameter at most three use {[}P, main theorem{]}. That proof gives (Q) or the squarefree model with one relation eliminating an edge variable. In both cases the vertex variables span a space of dimension at most \(r+1\) satisfying the square-ideal condition, even if the eliminated edge introduces a pure cubic term.
+
+For all \(r\ge5\) we can consequently use the rational-space part of {[}Descent{]}. Its hypothesis is the original span \(r+N_r\) and (19). It excludes a lower geometric rank. The small double generator can be enlarged to dimension exactly \(r+2\) over \(k\) since \(\dim E\ge n\). The branch that must descend an initially nonrational double generator is not required here. A smaller generator over any field extension would give a geometric one, by nonemptiness of the corresponding finite-type incidence scheme. This proves the asserted stability of the minimum.
+
+For \(r\ge5\), {[}Moving, Sections 1--6{]} now applies with this stable rank and (19), giving (Q) over the original field under motion. This use of {[}Moving{]} does not assume equality of the original and geometric spans. The original spaces remain optima and supply its lower bound. In particular there is no need to choose a rational point of a moving component. These are the earlier geometric inputs in the proof.
+
+\subsection{Why the whole span stays fixed}\label{why-the-whole-span-stays-fixed}
+
+The following argument uses the equality and scheme calculations in {[}R{]} in addition to stability of the minimum. Over \(\bar k\) the span contains the extension of \(L_k(f)\) and has dimension at most \(C_r\). Suppose that its dimension grows by one. By {[}R, main theorem{]}, in suitable geometric coordinates the form is \[
+                      \sum_{i<j\le r+1} x_i x_j y_{ij}.
+\] In these coordinates the optima are precisely the \(r+1\) vertex spaces generated by all but one vertex and the \(F_{r+1}\) edge spaces generated by all but two vertices together with their edge variable. Only the corresponding edge space can contribute a given edge coordinate. Consequently at least \(F_{r+1}-1\) of the geometric edge points already come from \(\mathcal A\).
+
+By {[}R, Section 12{]} the finite scheme has reduced geometric edge points and nonreduced vertex points. Its smooth locus over \(k\) is therefore a finite étale scheme of degree \(F_{r+1}\). In this assertion finiteness follows from the proper zero-dimensional Grassmannian locus, and smoothness can be tested after base change. Removing the known rational points from this étale locus leaves degree at most one. Any point left is rational as well. All edge spaces would then be defined over \(k\) and would span \(C_r\) dimensions there, a contradiction. Merely counting conjugates without étaleness would leave a purely inseparable possibility.
+
+Thus the geometric span equals \(\bar k\otimes L_k(f)\). Containment of the universal generator in \(L_k(f)\) is a closed condition on the Grassmannian. Its complement on \(\mathcal F_r(f)\) has no geometric point and is empty. This gives containment for spaces over every extension, and the reverse inclusion of spans follows by extending the original optima. This argument concerns field-valued points and makes no assertion about infinitesimal families.
+
+\subsection{The reduced generator scheme in the moving case}\label{the-reduced-generator-scheme-in-the-moving-case}
+
+In (Q) put \(X=\langle x_1,\ldots,x_r\rangle\), \(Y_0=\langle y_{ij}:i\le j\rangle\). Unused variables cause no extra optimal spaces. Indeed projection onto \(X+Y_0\) must preserve the minimum dimension, and if a generator has an unused component, killing just its intersection with the support also kills \(f\). This follows from injectivity on the quotient of the support by that intersection.
+
+Let a linear zero space project to an \(a\)-dimensional subspace in the point coordinates dual to \(X\). Its vertical kernel satisfies at least \(N_a\) independent constraints by comparing terms linear in a free vertical variable. Products of \(a\) independent restricted coordinates include a basis of the quadratic forms on the projection. Hence the codimension is at least \(r-a+N_a\), with equality at the minimum possible only for \(a=0,1\). The space \(X\) is optimal. When \(a=1\), the projection is a line \(kv\), and the vertical kernel must be the hyperplane given by evaluation at \(v\). A lift of \(v\) satisfies the same evaluation equation by the cubic itself. Thus the other generators are exactly \[
+            P(v)=\ker(v:X\to k)\oplus k\sum_{i\le j}v_iv_jy_{ij}
+                        \qquad ([v]\in\mathbf P(X^*)).
+\] The calculation works over any field extension. Coordinate points and their pairwise sums span every edge and square direction in the evaluation coordinates. Thus \(n=r+N_r\), even over the binary field.
+
+The Plücker coordinates in \(\bigwedge^{r-1}X\otimes Y_0\) of the displayed family are, up to signs, all \(v_\ell v_i v_j\), including repeated indices. This is the complete third Veronese embedding followed by a linear embedding. It entails no division by two or three. Its closed image and the disjoint point \(X\) give a geometrically reduced closed subscheme with all geometric points of \(\mathcal F_r(f)\). It is exactly the reduction. This proves the converse, the scheme statement and Theorem A.
+
+\clearpage
+\section{Reference and verification guide}\label{reference-and-verification-guide}
+
+\textbf{Published and public sources.} The original statements used for context are \href{https://arxiv.org/abs/2107.08080v3}{Kazhdan and Polishchuk, Conjecture B and Theorem C} {[}KP{]}, \href{https://arxiv.org/abs/2206.09121v1}{Polishchuk and Wang, Theorem A and Proposition 3.3} {[}PW{]}, \href{https://zenodo.org/records/24945755}{Kadri, Theorem 1} {[}K{]} and \href{https://zenodo.org/records/25513378}{Bai, Theorem 1.2} {[}B{]}. The separate preprint {[}R{]}, \emph{Extremal cubic forms and their maximal linear spaces}, version 1, is an earlier work of this project.
+
+\textbf{Earlier project proofs.} The names below refer to the proof supplement and the separate preprint [R]. The individual notes keep their original equation numbers.
+
+\begin{itemize}
+\tightlist
+\item
+  {[}R{]} \emph{Extremal cubic forms and their maximal linear spaces}. Section 2 and Appendix A give the bilinear bounds. Sections 3--9 contain the earlier fixed-list and flag estimates. Section 12 distinguishes the geometric edge points.
+\item
+  {[}Levels{]} and {[}Wide{]} give the complementary parameter and larger-gap estimates with the same active data. {[}TwoParameters{]} supplies the earlier one-parameter comparison used in {[}Levels{]}.
+\item
+  {[}AllFive{]} and {[}AllSix{]} are the diameter-five and diameter-six theorems. {[}SideSix{]}, {[}Seven{]} and {[}RankSix{]} give their smaller-side inputs. {[}AllFour{]} gives the double generator at diameter four.
+\item
+  {[}P{]} \emph{One dimension below the cubic intersection bound} gives the small-diameter models. {[}RankFour{]} and {[}RankFive{]} treat the two smallest ranks needed here.
+\item
+  {[}Descent{]} \emph{Geometric rank stability for cubics with a large singular space} and {[}Moving{]} \emph{Moving maximal spaces on cubics with a large singular space} supply the geometric arguments, including their stated inputs in {[}Singular{]}.
+\end{itemize}
+
+\medskip
+\textbf{Authorship and use of AI.} The author chose the research questions, directed the investigation and requested the release under an anonymous byline. OpenAI Codex was used extensively in the research and writing. It proposed and developed mathematical arguments, searched for counterexamples and prior work, wrote and ran the computational checks, and drafted and revised the English paper and supporting notes. Separate Codex agents challenged the arguments and checked dependencies. These were internal AI reviews. Neither the paper nor its proof dependencies have received independent external peer review or formal verification. The computations test selected cases only.
+
+\end{document}

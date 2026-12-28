@@ -1,0 +1,23 @@
+widths.py
+p=7..200. Surviving positive width tuples 20273
+Checked numerical bounds, rank counts, product intersections and integer support envelopes.
+examples.py
+side=7 characteristic=2 two=14 single=13
+side=7 characteristic=3 two=14 single=13
+side=7 characteristic=5 two=14 single=13
+side=8 characteristic=2 two=16 single=15
+side=8 characteristic=3 two=16 single=15
+side=8 characteristic=5 two=16 single=15
+side=9 characteristic=2 two=18 single=17
+side=9 characteristic=3 two=18 single=17
+side=9 characteristic=5 two=18 single=17
+side=10 characteristic=2 two=20 single=19
+side=10 characteristic=3 two=20 single=19
+side=10 characteristic=5 two=20 single=19
+side=12 characteristic=2 two=24 single=23
+side=12 characteristic=3 two=24 single=23
+side=12 characteristic=5 two=24 single=23
+Scalar checks: 42486 support cases and 776 ordered top pairs, 7 <= p <= 200.
+Rank ten budget cases: 106
+Full pairing evaluation ranks: 39 cases. All formal Pluecker cubic monomials present.
+Disjoint-triple coordinate family: 1398016 ordered pairs.
